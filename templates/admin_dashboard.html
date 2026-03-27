@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="width:100%;">
+    <h2 style="text-align:center;">Admin Dashboard 👨‍💼</h2>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+            <h3>Total Events</h3>
+            <p>{{ events|length }}</p>
+        </div>
+
+        <div class="event-card">
+            <h3>Total Registrations</h3>
+            <p>{{ registrations|length }}</p>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="event-card">
+        <h3>Participants</h3>
+        {% for reg in registrations %}
+            <p>{{ reg.user.username }} → {{ reg.event.title }}</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

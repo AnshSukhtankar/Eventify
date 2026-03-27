@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="width:100%; text-align:center;">
+
+    <!-- Heading -->
+    <h1 class="page-title">✨ Create Event</h1>
+
+    <!-- Form -->
+    <form method="POST" style="margin: auto;">
+        {% csrf_token %}
+        <input name="title" placeholder="Event Title">
+        <input type="date" name="date">
+        <input name="location" placeholder="Location">
+        <textarea name="description" placeholder="Description"></textarea>
+        <button>Create Event</button>
+    </form>
+
+</div>
+
+{% endblock %}
